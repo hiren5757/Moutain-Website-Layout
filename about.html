@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click!</title>
+    <link rel="stylesheet" href="/dist/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <header class="px-12 py-5">
+
+        <nav class="flex justify-between p-3">
+
+            <a href="index.html">
+                <h1 class="text-3xl font-extrabold text-cyan-600">Click<span
+                        class="text-3xl font-extrabold text-red-700">!</span></h1>
+            </a>
+
+
+            <ul id="menubar"
+                class="xl:flex absolute bg-white xl:bg-white border  border-gray-200 xl:border-0 rounded-xl px-5 right-0 mx-10 xl:gap-12 hidden">
+
+
+                <div class="flex justify-end py-5">
+                    <i id="crossbtn" class="fa-solid fa-xmark xl:!hidden cursor-pointer"></i>
+                </div>
+
+                <li
+                    class="font-bold text-lg cursor-pointer hover:bg-gray-100 hover:text-cyan-600 p-2 rounded-xl mb-2 xl-mb-0">
+                    Features
+                </li>
+                <li
+                    class="font-bold text-lg cursor-pointer hover:bg-gray-100 hover:text-cyan-600 p-2  rounded-xl mb-2 xl-mb-0">
+                    <a href="#mountain">Mountains</a>
+                </li>
+                <li
+                    class="font-bold text-lg cursor-pointer hover:bg-gray-100 hover:text-cyan-600 p-2  rounded-xl mb-2 xl-mb-0">
+                    About Us
+                </li>
+                <li
+                    class="font-bold text-lg cursor-pointer hover:bg-gray-100 hover:text-cyan-600 p-2  rounded-xl mb-2 xl-mb-0">
+                    <a href="#footer">Contact</a>
+                </li>
+                <button
+                    class="font-bold text-lg cursor-pointer bg-cyan-600 text-white p-2 hover:opacity-80 rounded-xl mb-2 xl-mb-0">
+                    <a href="booking.html">Book Trip</a>
+                </button>
+
+            </ul>
+
+            <i id="menubtn" class="fa-solid fa-bars xl:hidden cursor-pointer my-auto"></i>
+
+        </nav>
+
+    </header>
+
+    <section class="flex justify-center mt-14">
+
+        <div class="w-5/6  p-5 rounded-2xl border-2 border-gray-200">
+
+            <h1 class="text-4xl font-bold">About Us</h1>
+
+            <div class="mt-8">
+
+                <p class="text-lg mb-5"><span class="text-xl font-semibold">Mission & Vision:</span> To inspire and facilitate unforgettable mountain journeys, promoting appreciation for
+                nature and sustainable exploration. </p>
+
+                <p class="text-lg mb-5"><span class="text-xl font-semibold">Expertise & Experience:</span> Founded by seasoned mountaineers/travelers, offering deep local knowledge and
+                safety protocols (e.g., GHT Alliance, ABTOT bonded). </p>
+
+                <p class="text-lg mb-5"><span class="text-xl font-semibold">Destinations:</span> Specializing in iconic ranges (Himalayas, Andes, Rockies) or specific regions, offering
+                treks, cultural tours, climbing expeditions, and family adventures. </p>
+
+                <p class="text-lg mb-5"><span class="text-xl font-semibold">Activities Offered:</span> A wide range of options, from challenging expeditions (Everest Base Camp,
+                Kanchenjunga) to accessible day hikes, skiing, biking, and cultural immersion. </p>
+
+                <p class="text-lg mb-5"><span class="text-xl font-semibold">Commitment to Responsible Tourism:</span> Adherence to porter protection guidelines (IPPG), supporting local
+                communities, and minimizing environmental impact. </p>
+
+                <p class="text-lg mb-5"><span class="text-xl font-semibold">Platform Features:</span> Secure, easy-to-use website, diverse payment options (EMI, cards, wallets), detailed
+                itineraries, expert guides, and customer testimonials.</p>
+
+                <p class="text-lg mb-5"><span class="text-xl font-semibold">Why Choose Us:</span> Focus on safety, authentic experiences, local guides, financial protection, and a passion
+                for mountains. </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <section id="footer" class="lg:flex gap-15 px-12 py-5 justify-between mt-20 border-t border-gray-300">
+
+        <div class="flex flex-col gap-3 w-full lg:w-lg">
+
+            <h1 class="text-xl font-medium">Feedback Form</h1>
+
+            <input class="border rounded-lg p-2 border-gray-400" type="email" placeholder="Enter your mail">
+
+            <textarea class="border rounded-lg p-2 border-gray-400" placeholder="Suggestion"></textarea>
+
+
+            <div class="flex justify-end">
+                <button class="w-20 bg-cyan-600 text-white rounded-lg font-bold p-2">Send</button>
+
+            </div>
+        </div>
+
+        <div class="flex lg:w-2xl mt-12 gap-3 justify-between">
+
+            <div>
+                <h1 class="text-md lg:text-lg font-medium mb-3">Resources</h1>
+
+                <p class="text-base lg:text-md mb-2">About Us</p>
+                <p class="text-base lg:text-md mb-2">FAQ</p>
+                <p class="text-base lg:text-md mb-2">Contact Us</p>
+            </div>
+
+            <div>
+                <h1 class="text-md lg:text-lg font-medium mb-3">Legal</h1>
+
+                <p class="text-base lg:text-md mb-2 text-wrap">Terms of service</p>
+                <p class="text-md mb-2 text-wrap">Privacy policy</p>
+                <p class="text-md mb-2">Support</p>
+            </div>
+
+            <div>
+                <h1 class="text-md lg:text-lg font-medium mb-3">Social Media</h1>
+
+                <div class="flex gap-4">
+                    <i class="fa-brands fa-facebook  text-2xl hover:text-blue-800 hover:scale-108 cursor-pointer"></i>
+                    <i class="fa-brands fa-instagram text-2xl hover:text-red-800 cursor-pointer hover:scale-108"></i>
+                    <i class="fa-brands fa-twitter   text-2xl hover:text-blue-500 cursor-pointer hover:scale-108"></i>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+</body>
+
+<script src="script.js"></script>
+
+</html>

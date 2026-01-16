@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click!</title>
+    <link rel="stylesheet" href="/dist/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <header class="px-12 py-5">
+
+        <nav class="flex justify-between p-3">
+
+            <a href="index.html">
+                <h1 class="text-3xl font-extrabold text-cyan-600">Click<span
+                        class="text-3xl font-extrabold text-red-700">!</span></h1>
+            </a>
+
+
+            <ul id="menubar"
+                class="xl:flex absolute bg-white xl:bg-white border  border-gray-200 xl:border-0 rounded-xl px-5 right-0 mx-10 xl:gap-12 hidden">
+
+
+                <div class="flex justify-end py-5">
+                    <i id="crossbtn" class="fa-solid fa-xmark xl:!hidden cursor-pointer"></i>
+                </div>
+
+                <li
+                    class="font-bold text-lg cursor-pointer hover:bg-gray-100 hover:text-cyan-600 p-2 rounded-xl mb-2 xl-mb-0">
+                    Features
+                </li>
+                <li
+                    class="font-bold text-lg cursor-pointer hover:bg-gray-100 hover:text-cyan-600 p-2  rounded-xl mb-2 xl-mb-0">
+                    <a href="#mountain">Mountains</a>
+                </li>
+                <li
+                    class="font-bold text-lg cursor-pointer hover:bg-gray-100 hover:text-cyan-600 p-2  rounded-xl mb-2 xl-mb-0">
+                    <a href="about.html">About Us</a>
+                </li>
+                <li
+                    class="font-bold text-lg cursor-pointer hover:bg-gray-100 hover:text-cyan-600 p-2  rounded-xl mb-2 xl-mb-0">
+                    <a href="#footer">Contact</a>
+                </li>
+                <button
+                    class="font-bold text-lg cursor-pointer bg-cyan-600 text-white p-2 hover:opacity-80 rounded-xl mb-2 xl-mb-0">
+                    <a href="#">Book Trip</a>
+                </button>
+
+            </ul>
+
+            <i id="menubtn" class="fa-solid fa-bars xl:hidden cursor-pointer my-auto"></i>
+
+        </nav>
+
+    </header>
+
+
+    <section class="flex justify-center">
+
+
+
+        <form id="form" class="flex flex-col w-xl p-5 gap-4 shadow-sm rounded-lg bg-white m-5">
+
+            <h1 class="text-3xl font-bold mb-5">Booking now !</h1>
+
+            <div class="flex flex-col gap-2">
+
+                <label class="text-md font-medium">Full Name <span class="text-red-700">*</span></label>
+
+                <input id="name" type="text" placeholder="Enter your Name"
+                    class="border border-gray-300 rounded-lg p-2 outline-cyan-800">
+                <p id="name_error" class="text-red-700 text-sm"></p>
+
+            </div>
+
+            <div class="flex flex-col gap-2">
+
+                <label class="text-md font-medium">Email <span class="text-red-700">*</span></label>
+
+                <input id="email" type="email" placeholder="Enter your Email"
+                    class="border border-gray-300 rounded-lg p-2 outline-cyan-800">
+                <p id="email_error" class="text-red-700 text-sm"></p>
+
+            </div>
+
+            <div class="flex gap-20">
+
+                <div class="flex flex-col gap-2">
+
+                    <label class="text-md font-medium">Mobile No <span class="text-red-700">*</span></label>
+
+                    <input id="number" type="text" maxlength=10 placeholder="Enter your Mobile No"
+                        class="border border-gray-300 rounded-lg p-2 outline-cyan-800">
+                    <p id="number_error" class="text-red-700 text-sm"></p>
+
+                </div>
+
+
+                <div class="flex flex-col gap-2">
+
+                    <label class="text-md font-medium">Location <span class="text-red-700">*</span></label>
+
+                    <select id="select" class="border border-gray-300 rounded-lg p-2 outline-cyan-800">
+                        <option value="">Select location</option>
+                        <option value="Uttarakhand">Uttarakhand</option>
+                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                        <option value="Sikkim">Sikkim</option>
+                        <option value="Ladakh">Ladakh</option>
+                        <option value="Nepal">Nepal</option>
+                    </select>
+
+                    <p id="location_error" class="text-red-700 text-sm"></p>
+                    
+                </div>
+            </div>
+
+            <div class="flex gap-20">
+
+                <div class="flex flex-col gap-2">
+
+                    <label class="text-md font-medium">Adult <span class="text-red-700">*</span></label>
+
+                    <input id="adult" type="number"
+                        class="border border-gray-300 rounded-lg p-2 outline-cyan-800">
+
+                    <p id="adult_error" class="text-red-700 text-sm"></p>
+
+                </div>
+
+                <div class="flex flex-col gap-2">
+
+                    <label class="text-md font-medium">Child <span class="text-red-700">*</span></label>
+
+                    <input id="child" type="number"
+                        class="border border-gray-300 rounded-lg p-2 outline-cyan-800">
+                    <p id="child_error" class="text-red-700 text-sm"></p>
+
+                </div>
+
+            </div>
+
+            <div class="flex flex-col gap-2">
+
+                <label class="text-md font-medium">Start Date <span class="text-red-700">*</span></label>
+
+                <input id="date" type="date"  min="2026-01-01"
+                    class="border border-gray-300 rounded-lg p-2 outline-cyan-800">
+                <p id="date_error" class="text-red-700 text-sm"></p>
+
+            </div>
+
+            <div class="flex gap-2">
+
+                <input id="term" type="checkbox">
+                <span class="text-base">Yes, I agree to the term & condition</span>
+
+            </div>
+
+            <button
+                class="bg-cyan-700 text-white cursor-pointer rounded-lg p-2 font-medium active:scale-97 ">Book</button>
+
+        </form>
+
+
+    </section>
+
+
+
+    <!-- Footer -->
+
+    <section id="footer" class="lg:flex gap-15 px-12 py-5 justify-between border-t border-gray-300 mt-5">
+
+        <div class="flex flex-col gap-3 w-full lg:w-lg">
+
+            <h1 class="text-xl font-medium">Feedback Form</h1>
+
+            <input class="border rounded-lg p-2 border-gray-400" type="email" placeholder="Enter your mail">
+
+            <textarea class="border rounded-lg p-2 border-gray-400" placeholder="Suggestion"></textarea>
+
+
+            <div class="flex justify-end">
+                <button class="w-20 bg-cyan-600 text-white rounded-lg font-bold p-2">Send</button>
+
+            </div>
+        </div>
+
+        <div class="flex lg:w-2xl mt-12 gap-3 justify-between">
+
+            <div>
+                <h1 class="text-md lg:text-lg font-medium mb-3">Resources</h1>
+
+                <p class="text-base lg:text-md mb-2">About Us</p>
+                <p class="text-base lg:text-md mb-2">FAQ</p>
+                <p class="text-base lg:text-md mb-2">Contact Us</p>
+            </div>
+
+            <div>
+                <h1 class="text-md lg:text-lg font-medium mb-3">Legal</h1>
+
+                <p class="text-base lg:text-md mb-2 text-wrap">Terms of service</p>
+                <p class="text-md mb-2 text-wrap">Privacy policy</p>
+                <p class="text-md mb-2">Support</p>
+            </div>
+
+            <div>
+                <h1 class="text-md lg:text-lg font-medium mb-3">Social Media</h1>
+
+                <div class="flex gap-4">
+                    <i class="fa-brands fa-facebook  text-2xl hover:text-blue-800 hover:scale-108 cursor-pointer"></i>
+                    <i class="fa-brands fa-instagram text-2xl hover:text-red-800 cursor-pointer hover:scale-108"></i>
+                    <i class="fa-brands fa-twitter   text-2xl hover:text-blue-500 cursor-pointer hover:scale-108"></i>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+</body>
+
+<script src="script.js"></script>
+
+</html>
