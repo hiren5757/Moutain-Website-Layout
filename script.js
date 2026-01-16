@@ -18,12 +18,121 @@ crossbtn.addEventListener("click",()=>{
 })
 
 
-
+let img=document.getElementById("img1")
 
 window.addEventListener("load",()=>{
 
-    document.getElementById("img1").classList.remove("opacity-0","translate-y-4")
+    img.classList.remove("opacity-0","translate-y-4")
 })
+
+
+let form=document.getElementById("form")
+
+form.addEventListener("submit",(e)=>{
+
+    e.preventDefault()
+
+    let name = document.getElementById("name").value.trim()
+    let email = document.getElementById("email").value.trim()
+    let number = document.getElementById("number").value.trim()
+    let location = document.getElementById("select").value.trim()
+    let adult = document.getElementById("adult").value.trim()
+    let child = document.getElementById("child").value.trim()
+    let date = document.getElementById("date").value.trim()
+    let term = document.getElementById("term")
+
+
+    let name_error = document.getElementById("name_error")
+    let email_error = document.getElementById("email_error")
+    let number_error = document.getElementById("number_error")
+    let location_error = document.getElementById("location_error")
+    let adult_error = document.getElementById("adult_error")
+    let child_error = document.getElementById("child_error")
+    let date_error = document.getElementById("date_error")
+
+
+    if (name === "") {
+
+        name_error.innerHTML = "Name is required !"
+        return
+    }
+
+    name_error.innerHTML = ""
+
+    if (email === "") {
+        email_error.innerHTML = "Email is required !"
+        return
+
+    }
+
+    email_error.innerHTML = ""
+
+    if (number === "") {
+        number_error.innerHTML = "Mobile No is required !"
+        return
+
+    }
+
+    number_error.innerHTML = ""
+
+    if(number.length<9){
+        number_error.innerHTML="Mobile No is not valid !"
+        return
+    }
+
+    number_error.innerHTML=""
+
+    if(location === ""){
+        location_error.innerHTML="Need to Select !"
+        return
+    }
+
+    location_error.innerHTML=""
+
+    if(adult === ""){
+        adult_error.innerHTML="Need to Select !"
+        return
+    }
+
+    adult_error.innerHTML=""
+
+    if(child === ""){
+        child_error.innerHTML="Need to Select !"
+        return
+    }
+
+    child_error.innerHTML=""
+
+    if(date === ""){
+        date_error.innerHTML="Need to Select !"
+        return
+    }
+
+    date_error.innerHTML=""
+
+    if(term.checked){
+
+        form.reset();
+    }
+    
+})
+
+
+let feedback_btn=document.getElementById("submit-feedback")
+let feedback_email=document.getElementById("feedback-email").value.trim();
+
+let feedback_email_error=document.getElementById("feedback-email_error")
+
+feedback_btn.addEventListener("submit",()=>{
+    
+    if(feedback_email === ""){
+        feedback_email_error.innerHTML="Email is requied !"
+        return
+    }
+
+    feedback_email_error.innerHTML=""
+})
+
 
 
 
