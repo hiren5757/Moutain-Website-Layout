@@ -1,141 +1,181 @@
 
-let menubtn=document.getElementById("menubtn")
-let menubar=document.getElementById("menubar")
+let form = document.getElementById("form")
 
-let crossbtn=document.getElementById("crossbtn")
+let bookingData =[];
 
+if (form) {
 
+    form.addEventListener("submit", (e) => {
 
-menubtn.addEventListener("click",()=>{
-
-    menubar.classList.toggle("hidden")
-
-})
-
-crossbtn.addEventListener("click",()=>{
-
-    menubar.classList.toggle("hidden")
-})
+        e.preventDefault();
 
 
-let img=document.getElementById("img1")
-
-window.addEventListener("load",()=>{
-
-    img.classList.remove("opacity-0","translate-y-4")
-})
-
-
-let form=document.getElementById("form")
-
-form.addEventListener("submit",(e)=>{
-
-    e.preventDefault()
-
-    let name = document.getElementById("name").value.trim()
-    let email = document.getElementById("email").value.trim()
-    let number = document.getElementById("number").value.trim()
-    let location = document.getElementById("select").value.trim()
-    let adult = document.getElementById("adult").value.trim()
-    let child = document.getElementById("child").value.trim()
-    let date = document.getElementById("date").value.trim()
-    let term = document.getElementById("term")
+        let name = document.getElementById("name")
+        let email = document.getElementById("email")
+        let number = document.getElementById("number")
+        let location = document.getElementById("select")
+        let adult = document.getElementById("adult")
+        let child = document.getElementById("child")
+        let date = document.getElementById("date")
+        let term = document.getElementById("term")
 
 
-    let name_error = document.getElementById("name_error")
-    let email_error = document.getElementById("email_error")
-    let number_error = document.getElementById("number_error")
-    let location_error = document.getElementById("location_error")
-    let adult_error = document.getElementById("adult_error")
-    let child_error = document.getElementById("child_error")
-    let date_error = document.getElementById("date_error")
+        let name_error = document.getElementById("name_error")
+        let email_error = document.getElementById("email_error")
+        let number_error = document.getElementById("number_error")
+        let location_error = document.getElementById("location_error")
+        let adult_error = document.getElementById("adult_error")
+        let child_error = document.getElementById("child_error")
+        let date_error = document.getElementById("date_error")
+
+        let isValid = true
+
+        if (name.value === "") {
+
+            name_error.innerHTML = "Name is required !"
+            isValid = !isValid
+        }
 
 
-    if (name === "") {
-
-        name_error.innerHTML = "Name is required !"
-        return
-    }
-
-    name_error.innerHTML = ""
-
-    if (email === "") {
-        email_error.innerHTML = "Email is required !"
-        return
-
-    }
-
-    email_error.innerHTML = ""
-
-    if (number === "") {
-        number_error.innerHTML = "Mobile No is required !"
-        return
-
-    }
-
-    number_error.innerHTML = ""
-
-    if(number.length<9){
-        number_error.innerHTML="Mobile No is not valid !"
-        return
-    }
-
-    number_error.innerHTML=""
-
-    if(location === ""){
-        location_error.innerHTML="Need to Select !"
-        return
-    }
-
-    location_error.innerHTML=""
-
-    if(adult === ""){
-        adult_error.innerHTML="Need to Select !"
-        return
-    }
-
-    adult_error.innerHTML=""
-
-    if(child === ""){
-        child_error.innerHTML="Need to Select !"
-        return
-    }
-
-    child_error.innerHTML=""
-
-    if(date === ""){
-        date_error.innerHTML="Need to Select !"
-        return
-    }
-
-    date_error.innerHTML=""
-
-    if(term.checked){
-
-        form.reset();
-    }
-    
-})
+        if (email.value === "") {
+            email_error.innerHTML = "Email is required !"
+            isValid = !isValid
+        }
 
 
-let feedback_btn=document.getElementById("submit-feedback")
-let feedback_email=document.getElementById("feedback-email").value.trim();
-
-let feedback_email_error=document.getElementById("feedback-email_error")
-
-feedback_btn.addEventListener("submit",()=>{
-    
-    if(feedback_email === ""){
-        feedback_email_error.innerHTML="Email is requied !"
-        return
-    }
-
-    feedback_email_error.innerHTML=""
-})
+        if (number.value === "") {
+            number_error.innerHTML = "Mobile No is required !"
+            isValid = !isValid
+        }
 
 
+        if (number.value.length < 9) {
+            number_error.innerHTML = "Mobile no is not valid !"
+            isValid = !isValid
+
+        }
 
 
+        if (location.value === "") {
+            location_error.innerHTML = "Select Location !"
+            isValid = !isValid
+        }
+
+
+        if (adult.value === "") {
+            adult_error.innerHTML = "Adult person count !"
+            isValid = !isValid
+
+        }
+
+
+        if (child.value === "") {
+            child_error.innerHTML = "Child person count !"
+            isValid = !isValid
+
+        }
+
+
+        if (date.value === "") {
+            date_error.innerHTML = "Date is required !"
+            isValid = !isValid
+
+        }
+
+
+        name.addEventListener("input", () => {
+
+            name_error.innerHTML = ""
+        })
+
+
+        email.addEventListener("input", () => {
+
+            email_error.innerHTML = ""
+        })
+
+        number.addEventListener("input", () => {
+
+            number_error.innerHTML = ""
+
+        })
+
+        location.addEventListener("input", () => {
+
+            location_error.innerHTML = ""
+
+        })
+
+        adult.addEventListener("input", () => {
+
+            adult_error.innerHTML = ""
+
+        })
+
+        child.addEventListener("input", () => {
+            child_error.innerHTML = ""
+
+
+        })
+
+        date.addEventListener("input", () => {
+
+            date_error.innerHTML = ""
+
+        })
+
+        
+
+        if (term.checked) {
+
+            let data={ name: name.value, email: email.value, number: number.value, location: location.value, adult: adult.value, child: child.value, date: date.value }
+
+            if(JSON.parse(localStorage.getItem("bookingdata"))){
+
+
+                bookingData=JSON.parse(localStorage.getItem("bookingdata"));
+                bookingData.push(data)
+            }
+
+
+            localStorage.setItem("bookingdata", JSON.stringify(bookingData))
+
+            alert("Booking Successfull...")
+
+            form.reset();
+        }
+
+    })
+}
+
+
+let bookingList = document.getElementById("bookingList")
+
+
+if (bookingList) {
+
+    bookingData = JSON.parse(localStorage.getItem("bookingdata"))
+
+
+    bookingData.map((elem,idx) => {
+
+        let tr = document.createElement("tr")
+        tr.innerHTML = `
+        <td class="text-center p-3 text-lg">${idx+1}</td>
+        <td class="text-center p-3 text-lg">${elem.name}</td>
+        <td class="text-center p-3 text-lg">${elem.email}</td>
+        <td class="text-center p-3 text-lg">${elem.number}</td>
+        <td class="text-center p-3 text-lg">${elem.location}</td>
+        <td class="text-center p-3 text-lg">${elem.adult}</td>
+        <td class="text-center p-3 text-lg">${elem.child}</td>
+        <td class="text-center p-3 text-lg">${elem.date}</td>
+        <td class="text-center p-3 text-lg"></td>
+
+        `
+        bookingList.appendChild(tr)
+    })
+
+}
 
 // Encapsulation
 
@@ -214,25 +254,25 @@ cat.Speak()
 class First {
 
 
-    isAdd(x,y) {
+    isAdd(x, y) {
 
-       console.log(x+y);
-       
+        console.log(x + y);
+
     }
 }
 
-class Second extends First{
+class Second extends First {
 
-    isAdd(a,b){
-        
-        super.isAdd(a,b)
-        
+    isAdd(a, b) {
+
+        super.isAdd(a, b)
+
     }
 }
 
-let add=new Second()
+let add = new Second()
 
-add.isAdd(12,25)
+add.isAdd(12, 25)
 
 
 // Inheritance
@@ -243,7 +283,7 @@ class Parent {
         this.num = num
     }
 
-    x=158
+    x = 158
 }
 
 class Child extends Parent {
@@ -261,21 +301,21 @@ num1.setNum()
 
 // Prototype Based
 
-let one={
+let one = {
 
-    hello:function(){
-        console.log("hello");  
+    hello: function () {
+        console.log("hello");
     }
 }
 
-let two={
+let two = {
 
-    hyy:function(){
-        console.log("hyyy"); 
+    hyy: function () {
+        console.log("hyyy");
     }
 }
 
-one.__proto__=two;
+one.__proto__ = two;
 
 one.hello()
 one.hyy()
@@ -284,72 +324,72 @@ one.hyy()
 // Prototype Chaining
 
 
-function Birds(name){
+function Birds(name) {
 
-    this.name=name;
+    this.name = name;
 }
 
-Birds.prototype.fly=function(){
+Birds.prototype.fly = function () {
 
-    console.log("Bird is "+this.name);
-    
+    console.log("Bird is " + this.name);
+
 }
 
-let bird1=new Birds("parrot")
+let bird1 = new Birds("parrot")
 
 bird1.fly()
 
 
 //  Object.setPrototypeOf() method through
 
-let person={
+let person = {
 
-    personEat:true
+    personEat: true
 }
 
-let wildanimal={
+let wildanimal = {
 
-    wildanimalRun:false
+    wildanimalRun: false
 }
 
-Object.setPrototypeOf(person,wildanimal)
+Object.setPrototypeOf(person, wildanimal)
 
 console.log(person.wildanimalRun);
 
 
 
-class Test{
+class Test {
 
-    #num=789;
+    #num = 789;
 
-    print(){
-        console.log("Number is "+this.#num);
+    print() {
+        console.log("Number is " + this.#num);
     }
 
-    setNumber(numm){
+    setNumber(numm) {
 
-        this.#num=numm
+        this.#num = numm
     }
 }
 
 
-let obj1=new Test()
+let obj1 = new Test()
 
 obj1.print()
 obj1.setNumber(2323)
 obj1.print()
 
 
-function Data(name,age){
-    this.name=name;
-    this.age=age;
+function Data(name, age) {
+    this.name = name;
+    this.age = age;
 }
 
-Data.prototype.printData=function (){
+Data.prototype.printData = function () {
 
-    console.log("Name is "+this.name +"and Age is " +this.age);
+    console.log("Name is " + this.name + "and Age is " + this.age);
 }
 
-let objj=new Data("karan",25);
+let objj = new Data("karan", 25);
 
 objj.printData()
